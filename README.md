@@ -16,14 +16,14 @@ Com as configurações padrão, lê o `dow30_returns.csv`, gera as ~174k combina
 
 ## Configurações (topo do `Program.fs`)
 
-Tudo é hardcoded. Pra mudar comportamento, edita as variáveis e roda de novo.
+Pra mudar comportamento, edite as variáveis.
 
 ```fsharp
 let minK        = 25       // mínimo de ativos por carteira
 let numSims     = 1000     // simulações de pesos por combinação
 let useParallel = true     // false = roda em modo sequencial
 
-let fetchFromApi  = false  // baixa CSVs da Stooq antes
+let fetchFromApi  = false  // baixa CSVs do Yahoo Finance antes
 let runBenchmark  = false  // 5x sequencial + 5x paralelo, imprime speedup
 let runBacktestQ1 = false  // aplica os pesos no Q1/2025
 ```
@@ -46,7 +46,7 @@ combos
 |------------------|------------------|
 | `DataLoader.fs`  | Lê o CSV de retornos |
 | `Portfolio.fs`   | Funções puras: retorno, volatilidade, Sharpe, pesos aleatórios, combinações |
-| `Api.fs`         | Download de dados (Stooq, gratuito sem chave) |
+| `Api.fs`         | Download de dados (Yahoo Finance) |
 | `Program.fs`     | Orquestra: fetch → benchmark → otimização → backtest |
 
 ## Requisitos cumpridos
@@ -56,6 +56,6 @@ combos
 - ✅ Carteira respeita long-only, soma=1, concentração máxima de 20%
 - ✅ Combinatória sobre os 30 tickers do Dow Jones
 - ✅ Dados do segundo semestre de 2025
-- ✅ **Bônus** — Dados via API (Stooq): `fetchFromApi = true`
+- ✅ **Bônus** — Dados via API (Yahoo Finance): `fetchFromApi = true`
 - ✅ **Bônus** — Backtest no Q1/2025: `runBacktestQ1 = true`
 - ✅ **Bônus** — Comparação paralelo vs sequencial (5 runs cada): `runBenchmark = true`
