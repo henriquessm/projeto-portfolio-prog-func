@@ -16,7 +16,7 @@ Com as configurações padrão, lê o `dow30_returns.csv`, gera as ~174k combina
 
 ## Configurações (topo do `Program.fs`)
 
-Tudo é hardcoded. Pra mudar comportamento, edita as variáveis e roda de novo.
+Pra mudar comportamento, edite as variáveis.
 
 ```fsharp
 let minK        = 25       // mínimo de ativos por carteira
